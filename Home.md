@@ -1,1 +1,5 @@
-Welcome to the react-kinesis-webrtc wiki!
+# `react-kinesis-webrtc`
+
+- [[API|API]]
+- [[Examples|Examples]]
+- [[Tests|Tests]]
