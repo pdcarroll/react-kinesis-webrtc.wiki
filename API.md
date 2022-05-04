@@ -1,6 +1,3 @@
-- [useMaster](#useMaster)
-- [useViewer](#useViewer)
-
 ## useMaster
 
 Establishes a master connection using an existing signaling channel, manages peer connections and returns local media stream and media streams for remote peers.
