@@ -8,12 +8,14 @@ Establishes a master connection using an existing signaling channel, manages pee
 import React, { useEffect, useRef } from "react";
 import { useMaster } from "react-kinesis-webrtc";
 
-function Peer({ mediaSrc }) {
+function Peer({ media }) {
   const ref = useRef();
 
   useEffect(() => {
-    ref.current.srcObject = mediaSrc;
-  }, [ref, mediaSrc]);
+    if (ref.current) {
+      ref.current.srcObject = media;
+    }
+  }, [ref, media]);
 
   return <video autoPlay ref={ref} />;
 }
@@ -52,7 +54,7 @@ function Master() {
       {/* Display the local media stream. */}
       <video autoPlay ref={localMediaRef} />
       {/* Display a Peer component for each remote peer stream */}
-      {peers.map(({ id, mediaSrc }) => <Peer key={id} media={mediaSrc} />)}
+      {peers.map(({ id, media }) => <Peer key={id} media={media} />)}
     </>
   );
 }
