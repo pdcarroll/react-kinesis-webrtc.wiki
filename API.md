@@ -136,7 +136,7 @@ function Viewer() {
 
   const {
     error,
-    peer: { media },
+    peer: { media } = {},
   } = useViewer(config);
 
   const videoRef = useRef();
